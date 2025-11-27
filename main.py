@@ -13,14 +13,14 @@ from neuralnetwork import NeuralNetwork
 
 
 
-app = FastAPI(title="Fraud Transaction Detector Devoteam X Rasyid 2025")
+app = FastAPI(title="Fraud Transaction Detector")
 rf_model = joblib.load("rf_fraud_transaction.pkl")
 xgb_model = joblib.load("xgb_fraud_transaction.pkl")
 
 scaler = joblib.load("scaler_fraud_transaction.pkl")
 input_dim = 7 
 ann_model = NeuralNetwork(input_dim=input_dim)
-ann_model.load_state_dict(torch.load("ann_fraud_transaction.pth", map_location="cpu"))
+ann_model.load_state_dict(torch.load("ann_fraud_transaction.pth"))
 ann_model.eval()
 
 class TransactionData(BaseModel):
@@ -72,4 +72,5 @@ def detect_fraud(transaction: TransactionData):
 
 if __name__ == "__main__": 
     import uvicorn 
+
     uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)
